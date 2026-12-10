@@ -8,6 +8,7 @@ from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_chroma import Chroma
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.messages import AIMessage
 
 load_dotenv()
 
@@ -47,9 +48,11 @@ def get_vectorstore():
 PROMPT = ChatPromptTemplate.from_messages([
     ("system",
      "You are a helpful AI assistant.\n\n"
-     "Use ONLY the provided context to answer the question.\n"
+     "Answer directly and clearly using ONLY the provided context.\n"
      "If the answer is not present in the context, say: "
-     "\"I could not find the answer in the document.\""),
+     "\"I could not find the answer in the document.\"\n"
+     "Format answers in clean, readable Markdown. Use headings or bullets only when helpful.\n"
+     "Never include raw response structures or internal metadata."),
     ("human", "Context:\n{context}\n\nQuestion:\n{question}")
 ])
 
@@ -98,7 +101,10 @@ with st.sidebar:
 # ── Chat area ──────────────────────────────────────────────────
 for msg in st.session_state.chat_history:
     with st.chat_message(msg["role"]):
-        st.markdown(msg["content"])
+        content = msg["content"]
+        if isinstance(content, list):
+            content = AIMessage(content=content).text
+        st.markdown(content)
 
 if not st.session_state.db_ready:
     st.info("👈 Upload PDF(s) and click **Build / Update Vector DB** to get started.")
@@ -120,8 +126,9 @@ else:
                 final_prompt = PROMPT.invoke({"context": context, "question": query})
                 response = get_llm().invoke(final_prompt)
 
-            st.markdown(response.content)
-            st.session_state.chat_history.append({"role": "assistant", "content": response.content})
+            response_text = response.text
+            st.markdown(response_text)
+            st.session_state.chat_history.append({"role": "assistant", "content": response_text})
 
             with st.expander("📚 Source chunks used"):
                 for i, doc in enumerate(docs, 1):
