@@ -1,0 +1,43 @@
+# Core LangChain framework
+langchain
+langchain-core
+langchain-community
+langchain-text-splitters
+
+# LLM providers: OpenAI and Mistral AI
+langchain-openai
+langchain-mistralai
+langchain-google-genai
+langchain-huggingface
+openai
+mistralai
+google-genai
+
+# Vector database
+langchain-chroma
+chromadb
+
+# Environment variables and configuration
+python-dotenv
+pydantic
+pyyaml
+
+# Document loading for RAG
+pypdf
+docx2txt
+beautifulsoup4
+requests
+
+# Token counting / text processing
+tiktoken
+
+# Streamlit UI
+streamlit
+
+# Optional: API backend for serving your RAG application
+fastapi
+uvicorn[standard]
+python-multipart
+
+# Local embedding models (can require additional ML dependencies)
+sentence-transformers

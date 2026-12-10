@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Generated vector database
+chroma-db/
+
+# Tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

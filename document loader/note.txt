@@ -1,0 +1,4 @@
+hi howw are you ?
+
+i am learning about langchain and document loaders.
+and also i wanna learn about text splitters and how to use them in langchain.
